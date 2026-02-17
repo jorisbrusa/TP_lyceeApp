@@ -42,7 +42,7 @@ export default function TopProfessions() {
 const styles = StyleSheet.create({
   container: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 },
   label: { fontSize: 18, textAlign: 'center', marginBottom: 20 },
-  resultBox: { padding: 30, backgroundColor: '#f1c40f', borderRadius: 15, alignItems: 'center' },
+  resultBox: { padding: 30, backgroundColor: '#2c3e50', borderRadius: 15, alignItems: 'center' },
   winner: { fontSize: 32, fontWeight: 'bold', color: '#fff' },
   score: { fontSize: 20, marginTop: 10, color: '#fff' }
 });
