@@ -1,24 +1,25 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import React from 'react';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+// Import des écrans
+import Home from './index';
+import lyceepriv from './lyceepriv';
+import nbrlyceeac from './nbrlyceeac';
+import accpro from './accpro';
+import creteilmail from './creteilmail';
+import majlyceecreteil from './majlyceecreteil';
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+const Stack = createNativeStackNavigator();
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
+export default function Navigation() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Stack.Navigator screenOptions={{ headerStyle: { backgroundColor: '#2c3e50' }, headerTintColor: '#fff' }}>
+        <Stack.Screen name="Home" component={Home} options={{ title: 'TP Lycées' }} />
+        <Stack.Screen name="lyceepriv" component={lyceepriv} options={{ title: 'Privés Paris' }} />
+        <Stack.Screen name="nbrlyceeac" component={nbrlyceeac} options={{ title: 'Stats Académies' }} />
+        <Stack.Screen name="accpro" component={accpro} options={{ title: 'Top Lycées Pro' }} />
+        <Stack.Screen name="creteilmail" component={creteilmail} options={{ title: 'Emails Créteil' }} />
+        <Stack.Screen name="majlyceecreteil" component={majlyceecreteil} options={{ title: 'Mises à jour 2026' }} />
+      </Stack.Navigator>
   );
 }
