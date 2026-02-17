@@ -5,18 +5,14 @@ import data from './(tabs)/lycees-donnees-generales-v1.json';
 
 export default function TopProfessions() {
 
-
-  // 1. Filtrer uniquement les lycées professionnels
   const pros = data.filter(l => l.academie.includes('Créteil') && l.nature_uai.includes('lycée professionnel'));
 
-  // 2. Compter par académie
   const counts = pros.reduce((acc: Record<string, number>, curr) => {
     const ac = curr.academie || 'Autre';
     acc[ac] = (acc[ac] || 0) + 1;
     return acc;
   }, {});
 
-  // 3. Trouver le max
   let maxAcademie = '';
   let maxCount = 0;
 

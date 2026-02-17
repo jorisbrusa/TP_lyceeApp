@@ -5,8 +5,6 @@ import data from './(tabs)/lycees-donnees-generales-v1.json';
 
 export default function majlyceecreteil() {
 
-
-  // Filtre : Créteil ET date commence par "2026"
   const updates = data.filter(l => 
     l.academie === 'Créteil' && 
     l.date_maj && 

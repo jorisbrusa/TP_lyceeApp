@@ -6,17 +6,15 @@ import data from './(tabs)/lycees-donnees-generales-v1.json';
 export default function nbrlyceeac() {
  
 
-  // Calcul du nombre de lycées par académie
   const statsMap = data.reduce((acc: Record<string, number>, curr) => {
     const academie = curr.academie || 'Inconnue';
     acc[academie] = (acc[academie] || 0) + 1;
     return acc;
   }, {});
 
-  // Transformation en tableau pour la FlatList
   const statsArray = Object.keys(statsMap)
     .map(key => ({ academie: key, count: statsMap[key] }))
-    .sort((a, b) => b.count - a.count); // Tri décroissant
+    .sort((a, b) => b.count - a.count);
 
   return (
     <View style={styles.container}>

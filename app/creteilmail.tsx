@@ -6,7 +6,6 @@ import data from './(tabs)/lycees-donnees-generales-v1.json';
 export default function mails() {
 
 
-  // Filtre : Académie Créteil + Avoir un mail
   const lycees = data.filter(l => l.academie === 'Créteil');
 
   return (

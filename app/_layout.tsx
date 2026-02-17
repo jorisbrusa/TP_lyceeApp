@@ -1,7 +1,6 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-// Import des écrans
 import Home from './index';
 import lyceepriv from './lyceepriv';
 import nbrlyceeac from './nbrlyceeac';
